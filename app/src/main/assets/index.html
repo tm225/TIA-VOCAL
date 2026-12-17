@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<title>TIA — Assistant vocal</title>
+<meta name="claude:search" content="Interface HUD futuriste d'un assistant vocal nommé TIA pour téléphone. Anneaux animés, forme d'onde, flux d'événements, statistiques et quatre thèmes de couleur. Ressemble à un tableau de bord de cybersécurité.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--a:#19e3ff;--b:#0a7f9c;--c:#ff9a3c;--bg:#041219;--pn:#071c26;--tx:#bff6ff}
+:root:not([data-x]){color-scheme:dark}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:radial-gradient(circle at 50% 35%,var(--pn),var(--bg) 70%);color:var(--tx);font:13px/1.4 "Rajdhani","Segoe UI",system-ui,sans-serif;overflow:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.grid{position:fixed;inset:0;background:linear-gradient(var(--b)22 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--b)22 1px,transparent 1px) 0 0/32px 32px;opacity:.25;animation:pan 8s linear infinite}
+@keyframes pan{to{background-position:0 32px,32px 0}}
+.app{position:relative;height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding:10px;max-width:1100px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font:700 26px "Orbitron","Segoe UI",sans-serif;letter-spacing:.35em;color:#fff;text-shadow:0 0 12px var(--a)}
+.logo small{display:block;font:500 9px sans-serif;letter-spacing:.3em;color:var(--a)}
+.clock{font:600 13px monospace;color:var(--a);text-align:right}
+.pill{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 8px var(--a);animation:blink 1.4s infinite;margin-right:6px}
+@keyframes blink{50%{opacity:.25}}
+main{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;min-height:0}
+.panel{border:1px solid var(--b);background:#0000;padding:10px;position:relative;overflow:hidden;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.panel:after{content:"";position:absolute;left:0;right:0;height:40px;top:-40px;background:linear-gradient(transparent,var(--a)22,transparent);animation:scan 5s linear infinite}
+@keyframes scan{to{top:110%}}
+h3{font:600 11px sans-serif;letter-spacing:.2em;color:var(--a);margin-bottom:8px}
+.row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed var(--b)55}.row b{color:#fff;font-family:monospace}
+.bar{height:4px;background:var(--b)44;margin:3px 0 8px}.bar i{display:block;height:100%;background:var(--a);box-shadow:0 0 6px var(--a);transition:width 1.2s}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.orbwrap{position:relative;width:min(300px,100%);aspect-ratio:1;cursor:pointer}
+.orbwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.r1{animation:spin 24s linear infinite}.r2{animation:spin 14s linear infinite reverse}.r3{animation:spin 40s linear infinite}
+.r1,.r2,.r3{transform-origin:150px 150px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.core b{font:700 40px "Orbitron",sans-serif;color:#fff;text-shadow:0 0 16px var(--a);letter-spacing:.1em}
+.core span{font-size:10px;letter-spacing:.3em;color:var(--a)}
+.orbwrap.wake .r1{animation-duration:3s}.orbwrap.wake .r2{animation-duration:2s}.orbwrap.wake .halo{animation:pulse .8s infinite}
+.halo{fill:var(--a);opacity:.08;transform-origin:150px 150px}
+@keyframes pulse{50%{transform:scale(1.18);opacity:.3}}
+.wave{display:flex;gap:3px;align-items:center;height:40px}.wave i{width:3px;background:var(--a);height:6px;border-radius:2px;box-shadow:0 0 6px var(--a);transition:height .12s}
+.say{min-height:32px;text-align:center;color:#fff;font-size:15px;letter-spacing:.04em}
+.feed{display:flex;flex-direction:column;gap:6px;max-height:100%;overflow:hidden}
+.ev{border-left:2px solid var(--a);padding-left:8px;animation:in .6s}.ev small{color:var(--a);opacity:.7;display:block}
+@keyframes in{from{opacity:0;transform:translateX(16px)}}
+footer{display:flex;align-items:flex-end;gap:3px;height:70px;border-top:1px solid var(--b);padding-top:6px}
+footer i{flex:1;background:var(--b);transition:height 1s;min-height:4px}footer i.h{background:var(--c)}
+.themes{display:flex;gap:8px;margin-top:10px}.themes button{width:22px;height:22px;border-radius:50%;border:2px solid #fff4;cursor:pointer}
+.themes button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 10px currentColor}
+.dz{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.dz button{background:none;border:1px solid var(--b);color:var(--tx);padding:4px 10px;font:600 11px sans-serif;cursor:pointer;transition:.2s}.dz button[aria-pressed=true]{background:var(--a);color:var(--bg);box-shadow:0 0 10px var(--a)}
+html[data-l] .logo,html[data-l] .core b,html[data-l] .say,html[data-l] .row b{color:var(--tx);text-shadow:none}
+[data-d=glass] body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 18% 12%,var(--a)66,transparent 42%),radial-gradient(circle at 88% 85%,var(--c)55,transparent 45%),var(--bg)}
+[data-d=glass] .grid{display:none}
+[data-d=glass] .panel{clip-path:none;border:1px solid #ffffff33;border-radius:26px;background:#ffffff16;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 40px #0006,inset 0 1px #ffffff55}
+[data-d=glass] .panel:after{display:none}
+[data-d=glass] .r2,[data-d=glass] .r3{display:none}
+[data-d=glass] .r1 circle{stroke-dasharray:170 100;stroke-linecap:round}
+[data-d=glass] .halo{opacity:.18}
+[data-d=glass] .logo{font-weight:600;letter-spacing:.5em}
+[data-d=glass] footer{border:0}[data-d=glass] footer i{border-radius:6px;background:var(--a)88}
+[data-d=studio] body{font-family:"Helvetica Neue",Arial,sans-serif}
+[data-d=studio] .grid{display:none}
+[data-d=studio] .panel{clip-path:none;border:0;border-top:1px solid var(--b);background:none;padding:14px 4px}
+[data-d=studio] .panel:after{display:none}
+[data-d=studio] .r2,[data-d=studio] .r3{display:none}
+[data-d=studio] .r1 circle{stroke-width:1.5;stroke-dasharray:320 220;stroke-linecap:round}
+[data-d=studio] .halo{opacity:.05}
+[data-d=studio] .logo{font-weight:300;letter-spacing:.6em}[data-d=studio] .core b{font-weight:200;letter-spacing:.3em}
+[data-d=studio] h3{font-weight:500;letter-spacing:.3em;color:var(--tx);opacity:.6}
+[data-d=studio] .wave i{width:2px}[data-d=studio] footer i{width:2px;flex:none;margin-right:6px;background:var(--a)}
+[data-d=neon] body{background:linear-gradient(var(--bg) 0 50%,var(--pn))}
+[data-d=neon] body:before{content:"";position:fixed;left:50%;top:36%;width:52vmin;height:52vmin;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(var(--c),var(--a));opacity:.4;-webkit-mask:repeating-linear-gradient(#000 0 10px,transparent 10px 14px);mask:repeating-linear-gradient(#000 0 10px,transparent 10px 14px)}
+[data-d=neon] .grid{top:55%;transform:perspective(260px) rotateX(58deg);transform-origin:top;opacity:.7;background-size:48px 48px}
+[data-d=neon] .panel{clip-path:none;border:1px solid var(--a);border-radius:4px;background:#00000066;box-shadow:0 0 18px var(--a)66,inset 0 0 18px var(--a)22}
+[data-d=neon] h3,[data-d=neon] .logo{text-shadow:0 0 10px var(--a)}
+[data-d=neon] .orbwrap svg{filter:drop-shadow(0 0 9px var(--a))}
+[data-d=neon] footer i{box-shadow:0 0 8px var(--a);background:var(--a)}
+@media(max-width:760px){main{grid-template-columns:1fr;overflow:auto}.center{order:-1}.logo{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="grid"></div>
+<div class="app">
+<header><div class="logo">TIA<small>SOYEZ LE CHASSEUR, PAS LA PROIE</small></div>
+<div class="clock"><span class="pill"></span><span id="clk"></span><br><span id="st">EN VEILLE</span></div></header>
+<main>
+<section class="panel"><h3>SYSTÈME</h3>
+<div class="row">Batterie<b id="bat">87%</b></div><div class="bar"><i id="bb" style="width:87%"></i></div>
+<div class="row">Réseau<b id="net">5G · 42 Mb/s</b></div><div class="bar"><i id="nb" style="width:60%"></i></div>
+<div class="row">Mémoire<b id="mem">61%</b></div><div class="bar"><i id="mb" style="width:61%"></i></div>
+<div class="row">Micro<b>ACTIF</b></div><div class="row">Écoute en arrière-plan<b>ON</b></div><div class="row">Mot de réveil<b>TÉLÉPHONE TIA</b></div>
+<div class="themes" id="th"></div><div class="dz" id="dz"></div></section>
+<section class="center">
+<div class="orbwrap" id="orb" role="button" aria-label="Activer TIA">
+<svg viewBox="0 0 300 300"><circle class="halo" cx="150" cy="150" r="120"/>
+<g class="r3" fill="none" stroke="var(--b)" stroke-width="2"><circle cx="150" cy="150" r="140" stroke-dasharray="2 6"/></g>
+<g class="r1" fill="none" stroke="var(--a)" stroke-width="10"><circle cx="150" cy="150" r="122" stroke-dasharray="60 14 6 14" opacity=".8"/></g>
+<g class="r2" fill="none" stroke="var(--c)" stroke-width="3"><circle cx="150" cy="150" r="102" stroke-dasharray="120 30 12 30"/></g>
+<g class="r1" fill="none" stroke="var(--a)" stroke-width="1"><circle cx="150" cy="150" r="86" stroke-dasharray="4 4"/><circle cx="150" cy="150" r="70"/></g>
+<g class="r2" stroke="var(--a)" stroke-width="1.5" opacity=".7"><path d="M150 80v-14M150 220v14M80 150h-14M220 150h14M101 101l-10-10M199 199l10 10M199 101l10-10M101 199l-10 10"/></g></svg>
+<div class="core"><b>TIA</b><span id="st2">VEILLE</span></div></div>
+<div class="wave" id="wv"></div><div class="say" id="say">Dites « Téléphone TIA »</div></section>
+<section class="panel"><h3>ÉVÉNEMENTS</h3><div class="feed" id="fd"></div></section>
+</main>
+<footer id="ft"></footer></div>
+<script>
+const T=[["#19e3ff","#0a7f9c","#ff9a3c","#041219","#071c26","Cyan"],["#ff4d5e","#8c1f2e","#ffc23c","#16060a","#2a0c14","Rouge"],["#3dff9a","#128a52","#e5ff3c","#03140c","#082416","Vert"],["#b184ff","#5a3aa8","#ff6ad5","#0c0618","#1a0f33","Violet"],["#ffc857","#8a6a1c","#ff7a3c","#120d03","#21190a","Or"],["#ff6ad5","#8a2a76","#6ad5ff","#12040f","#240a20","Rose"],["#00e5c3","#0f7f73","#ffd36a","#021613","#06251f","Menthe"],["#0a6cff","#9bb8e8","#ff6a3d","#eef3fb","#ffffff","Ivoire","#10233f"]];
+const $=id=>document.getElementById(id);let ti=0;
+function theme(i){ti=i;const t=T[i],r=document.documentElement.style;["a","b","c","bg","pn"].forEach((k,j)=>r.setProperty("--"+k,t[j]));r.setProperty("--tx",t[6]||"#e8fbff");document.documentElement.toggleAttribute("data-l",!!t[6]);
+[...$("th").children].forEach((b,j)=>b.setAttribute("aria-pressed",j==i));try{localStorage.setItem("tia_theme",i)}catch(e){}
+if(window.Android)Android.onTheme(i)}
+T.forEach((t,i)=>{const b=document.createElement("button");b.style.background=t[0];b.style.color=t[0];b.title=t[5];b.onclick=()=>theme(i);$("th").append(b)});
+try{theme(+localStorage.getItem("tia_theme")||0)}catch(e){theme(0)}
+const D=[["hud","HUD"],["glass","Verre"],["studio","Studio"],["neon","Néon"]];
+function design(d){document.documentElement.dataset.d=D[d][0];[...$("dz").children].forEach((b,j)=>b.setAttribute("aria-pressed",j==d));try{localStorage.setItem("tia_design",d)}catch(e){}}
+D.forEach((x,i)=>{const b=document.createElement("button");b.textContent=x[1];b.onclick=()=>design(i);$("dz").append(b)});
+try{design(+localStorage.getItem("tia_design")||0)}catch(e){design(0)}
+for(let i=0;i<40;i++){$("wv").append(document.createElement("i"))}
+for(let i=0;i<56;i++){const e=document.createElement("i");e.style.height="10%";$("ft").append(e)}
+const W=[...$("wv").children],F=[...$("ft").children];let mode="idle";
+setInterval(()=>{W.forEach((w,i)=>w.style.height=(mode=="idle"?4+Math.abs(Math.sin(Date.now()/700+i/3))*6:6+Math.random()*(mode=="speak"?34:26))+"px")},120);
+setInterval(()=>F.forEach(f=>{const v=Math.random();f.style.height=(10+v*90)+"%";f.className=v>.88?"h":""}),1600);
+const ev=["Micro à l'écoute","Mot de réveil armé","Service actif","Batterie surveillée","Réseau stable","Commande exécutée","Contacts synchronisés","Capteurs OK"];
+function push(t){const d=document.createElement("div");d.className="ev";d.innerHTML=t+"<small>"+new Date().toLocaleTimeString("fr-FR")+"</small>";$("fd").prepend(d);while($("fd").children.length>7)$("fd").lastChild.remove()}
+setInterval(()=>push(ev[Math.random()*ev.length|0]),3500);push(ev[0]);
+setInterval(()=>{$("clk").textContent=new Date().toLocaleString("fr-FR",{weekday:"short",hour:"2-digit",minute:"2-digit",second:"2-digit"}).toUpperCase();
+$("mem").textContent=($("mb").style.width=(55+Math.random()*15|0)+"%");$("nb").style.width=(40+Math.random()*50)+"%"},1000);
+const L={idle:["EN VEILLE","VEILLE"],wake:["JE VOUS ÉCOUTE","ÉCOUTE"],speak:["JE RÉPONDS","VOIX"],busy:["EXÉCUTION","…"]};
+function setState(s,txt){mode=s;$("orb").classList.toggle("wake",s!="idle");$("st").textContent=L[s][0];$("st2").textContent=L[s][1];
+if(txt!=null){$("say").textContent=txt;push(txt)}else if(s=="idle")$("say").textContent="Dites « Téléphone TIA »"}
+function setBattery(p){$("bat").textContent=p+"%";$("bb").style.width=p+"%"}
+function setNet(t){$("net").textContent=t}
+let demo;$("orb").onclick=()=>{if(window.Android){Android.toggle();return}
+clearTimeout(demo);setState("wake","Oui, je vous écoute…");demo=setTimeout(()=>{setState("busy","Ouvre la lampe torche");demo=setTimeout(()=>{setState("speak","Lampe torche allumée");demo=setTimeout(()=>setState("idle"),2000)},1200)},2200)};
+</script></body></html>
