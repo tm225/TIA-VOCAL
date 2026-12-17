@@ -83,7 +83,7 @@ html[data-l] .logo,html[data-l] .core b,html[data-l] .say,html[data-l] .row b{co
 <div class="row">Batterie<b id="bat">87%</b></div><div class="bar"><i id="bb" style="width:87%"></i></div>
 <div class="row">Réseau<b id="net">5G · 42 Mb/s</b></div><div class="bar"><i id="nb" style="width:60%"></i></div>
 <div class="row">Mémoire<b id="mem">61%</b></div><div class="bar"><i id="mb" style="width:61%"></i></div>
-<div class="row">Micro<b>ACTIF</b></div><div class="row">Écoute en arrière-plan<b>ON</b></div><div class="row">Mot de réveil<b>TÉLÉPHONE TIA</b></div>
+<div class="row">Micro<b id="mic">FERMÉ</b></div><div class="row">Réveil vocal<b id="sb" role="button" style="cursor:pointer">OFF</b></div><div class="row">Mot de réveil<b>TÉLÉPHONE TIA</b></div>
 <div class="themes" id="th"></div><div class="dz" id="dz"></div></section>
 <section class="center">
 <div class="orbwrap" id="orb" role="button" aria-label="Activer TIA">
@@ -121,10 +121,13 @@ setInterval(()=>push(ev[Math.random()*ev.length|0]),3500);push(ev[0]);
 setInterval(()=>{$("clk").textContent=new Date().toLocaleString("fr-FR",{weekday:"short",hour:"2-digit",minute:"2-digit",second:"2-digit"}).toUpperCase();
 $("mem").textContent=($("mb").style.width=(55+Math.random()*15|0)+"%");$("nb").style.width=(40+Math.random()*50)+"%"},1000);
 const L={idle:["EN VEILLE","VEILLE"],wake:["JE VOUS ÉCOUTE","ÉCOUTE"],speak:["JE RÉPONDS","VOIX"],busy:["EXÉCUTION","…"]};
-function setState(s,txt){mode=s;$("orb").classList.toggle("wake",s!="idle");$("st").textContent=L[s][0];$("st2").textContent=L[s][1];
-if(txt!=null){$("say").textContent=txt;push(txt)}else if(s=="idle")$("say").textContent="Dites « Téléphone TIA »"}
+let sbOn=false;function setState(s,txt){mode=s;$("mic").textContent=s=="wake"?"OUVERT":(sbOn?"EN ATTENTE":"FERMÉ");$("orb").classList.toggle("wake",s!="idle");$("st").textContent=L[s][0];$("st2").textContent=L[s][1];
+if(txt!=null){$("say").textContent=txt;push(txt)}else if(s=="idle")$("say").textContent=sbOn?"Dites « Téléphone TIA »":"Touchez l’orbe pour parler"}
+function setStandbyUI(on){sbOn=on;$("sb").textContent=on?"ON":"OFF";if(mode=="idle")setState("idle")}
+$("sb").onclick=()=>{if(window.Android)Android.setStandby(!sbOn);else setStandbyUI(!sbOn)};
 function setBattery(p){$("bat").textContent=p+"%";$("bb").style.width=p+"%"}
 function setNet(t){$("net").textContent=t}
+setStandbyUI(window.Android?Android.getStandby():false);
 let demo;$("orb").onclick=()=>{if(window.Android){Android.toggle();return}
 clearTimeout(demo);setState("wake","Oui, je vous écoute…");demo=setTimeout(()=>{setState("busy","Ouvre la lampe torche");demo=setTimeout(()=>{setState("speak","Lampe torche allumée");demo=setTimeout(()=>setState("idle"),2000)},1200)},2200)};
 </script></body></html>

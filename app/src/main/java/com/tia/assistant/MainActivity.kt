@@ -35,7 +35,9 @@ class MainActivity : android.app.Activity() {
   inner class Bridge {
     @JavascriptInterface fun toggle() { TiaBus.wake?.invoke() }
     @JavascriptInterface fun onTheme(i: Int) {}
+    @JavascriptInterface fun getStandby(): Boolean = getSharedPreferences("tia", MODE_PRIVATE).getBoolean("standby", false)
+    @JavascriptInterface fun setStandby(on: Boolean) { TiaBus.standby?.invoke(on) }
   }
   override fun onDestroy() { TiaBus.ui = null; super.onDestroy() }
 }
-object TiaBus { var ui: ((String) -> Unit)? = null; var wake: (() -> Unit)? = null }
+object TiaBus { var ui: ((String) -> Unit)? = null; var wake: (() -> Unit)? = null; var standby: ((Boolean) -> Unit)? = null }
